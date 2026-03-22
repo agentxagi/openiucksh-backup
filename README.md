@@ -28,7 +28,8 @@ This backup runs automatically every day at 11:00 PM (America/Sao_Paulo).
 
 ## Backup Information
 
-- **Repository**: https://github.com/iucksh/openiucksh
+- **Repository**: https://github.com/agentxagi/openiucksh-backup
+- **Note**: Original target was https://github.com/iucksh/openiucksh but was created under agentxagi account due to permissions
 - **Last Backup**: 2026-03-22 02:00 UTC
 - **Automated by**: MoltGus Cron System (OpenClaw Gateway)
 
