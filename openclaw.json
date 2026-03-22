@@ -1,0 +1,605 @@
+{
+  "acp": {
+    "allowedAgents": [
+      "pi",
+      "claude",
+      "codex",
+      "opencode",
+      "gemini",
+      "kimi"
+    ],
+    "backend": "acpx",
+    "defaultAgent": "codex",
+    "dispatch": {
+      "enabled": true
+    },
+    "enabled": true,
+    "maxConcurrentSessions": 8,
+    "runtime": {
+      "ttlMinutes": 120
+    },
+    "stream": {
+      "coalesceIdleMs": 300,
+      "maxChunkChars": 1200
+    }
+  },
+  "agents": {
+    "defaults": {
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "memorySearch": {
+        "model": "nomic-embed-text",
+        "provider": "ollama",
+        "remote": {
+          "baseUrl": "http://localhost:11434"
+        }
+      },
+      "model": {
+        "primary": "zai/glm-5-turbo",
+        "fallbacks": [
+          "zai/glm-5",
+          "zai/glm-4.7",
+          "ollama/minimax-m2.7:cloud",
+          "ollama/qwen3.5:latest"
+        ]
+      },
+      "models": {
+        "openai-codex/gpt-5.4": {},
+        "zai/glm-4.7": {
+          "alias": "GLM"
+        },
+        "zai/glm-5": {
+          "alias": "GLM-5"
+        },
+        "zai/glm-5-turbo": {
+          "alias": "GLM-5-TURBO"
+        }
+      },
+      "subagents": {
+        "maxConcurrent": 8
+      },
+      "workspace": "/root/clawd"
+    },
+    "list": [
+      {
+        "default": true,
+        "id": "main",
+        "workspace": "/root/clawd"
+      },
+      {
+        "agentDir": "/root/.openclaw/agents/titan/agent",
+        "id": "titan",
+        "model": "zai/glm-4.7",
+        "workspace": "/root/.openclaw/workspace-titan"
+      },
+      {
+        "agentDir": "/root/.openclaw/agents/luna/agent",
+        "id": "luna",
+        "model": "zai/glm-4.7",
+        "workspace": "/root/.openclaw/workspace-luna"
+      },
+      {
+        "agentDir": "/root/.openclaw/agents/dr-miguel/agent",
+        "id": "dr-miguel",
+        "model": "zai/glm-4.7",
+        "workspace": "/root/.openclaw/workspace-dr-miguel"
+      },
+      {
+        "agentDir": "/root/.openclaw/agents/dra-carla/agent",
+        "id": "dra-carla",
+        "model": "zai/glm-4.7",
+        "workspace": "/root/.openclaw/workspace-dra-carla"
+      },
+      {
+        "agentDir": "/root/.openclaw/agents/dr-felipe/agent",
+        "id": "dr-felipe",
+        "model": "zai/glm-4.7",
+        "workspace": "/root/.openclaw/workspace-dr-felipe"
+      },
+      {
+        "agentDir": "/root/.openclaw/agents/dr-ricardo/agent",
+        "id": "dr-ricardo",
+        "model": "zai/glm-4.7",
+        "workspace": "/root/.openclaw/workspace-dr-ricardo"
+      },
+      {
+        "agentDir": "/root/.openclaw/agents/alexandre/agent",
+        "id": "alexandre",
+        "model": "zai/glm-4.7",
+        "workspace": "/root/.openclaw/workspace-alexandre"
+      },
+      {
+        "agentDir": "/root/.openclaw/agents/dra-fernanda/agent",
+        "id": "dra-fernanda",
+        "model": "zai/glm-4.7",
+        "workspace": "/root/.openclaw/workspace-dra-fernanda"
+      },
+      {
+        "agentDir": "/root/.openclaw/agents/dra-helena/agent",
+        "id": "dra-helena",
+        "model": "zai/glm-4.7",
+        "workspace": "/root/.openclaw/workspace-dra-helena"
+      },
+      {
+        "agentDir": "/root/.openclaw/agents/dr-bruno/agent",
+        "id": "dr-bruno",
+        "model": "zai/glm-4.7",
+        "workspace": "/root/.openclaw/workspace-dr-bruno"
+      },
+      {
+        "agentDir": "/root/.openclaw/agents/dra-juliana/agent",
+        "id": "dra-juliana",
+        "model": "zai/glm-4.7",
+        "workspace": "/root/.openclaw/workspace-dra-juliana"
+      },
+      {
+        "agentDir": "/root/.openclaw/agents/dev-agent/agent",
+        "id": "dev-agent",
+        "workspace": "/root/.openclaw/workspace-dev-agent"
+      },
+      {
+        "agentDir": "/root/.openclaw/agents/marketing-agent/agent",
+        "id": "marketing-agent",
+        "workspace": "/root/.openclaw/workspace-marketing-agent"
+      }
+    ]
+  },
+  "auth": {
+    "profiles": {
+      "openrouter:default": {
+        "mode": "api_key",
+        "provider": "openrouter"
+      },
+      "zai:default": {
+        "mode": "api_key",
+        "provider": "zai"
+      }
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "telegram"
+      }
+    },
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466521233922330748",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533049620627537",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533045363277848",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533046919626980",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "titan",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533026363342928",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "luna",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533029639098530",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "dr-miguel",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533030658048242",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "dra-carla",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533032377974837",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "dr-felipe",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533033875341333",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "dr-ricardo",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533035594747904",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "alexandre",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533037574590588",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "dra-fernanda",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533039193587713",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "dra-helena",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533040984559648",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "dr-bruno",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533042268016893",
+          "kind": "channel"
+        }
+      }
+    },
+    {
+      "agentId": "dra-juliana",
+      "match": {
+        "channel": "discord",
+        "peer": {
+          "id": "1466533044017037332",
+          "kind": "channel"
+        }
+      }
+    }
+  ],
+  "channels": {
+    "discord": {
+      "enabled": true,
+      "groupPolicy": "allowlist",
+      "guilds": {
+        "1466521233033007242": {
+          "channels": {
+            "1466533026363342928": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1466533029639098530": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1466533030658048242": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1466533032377974837": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1466533033875341333": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1466533035594747904": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1466533036998155530": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1466533037574590588": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1466533039193587713": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1466533040984559648": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1466533042268016893": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1466533044017037332": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1466533045363277848": {
+              "allow": true
+            },
+            "1466533046919626980": {
+              "allow": true
+            },
+            "1466533049620627537": {
+              "allow": true
+            },
+            "1480274729750368347": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1482362607640907898": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1482362609058713661": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1482362611470172242": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1484917503946788915": {
+              "allow": true,
+              "requireMention": false
+            },
+            "1466521233922330748": {
+              "allow": true,
+              "requireMention": true
+            }
+          }
+        }
+      },
+      "streaming": "off",
+      "threadBindings": {
+        "enabled": true,
+        "spawnAcpSessions": true,
+        "spawnSubagentSessions": true
+      },
+      "token": "REDACTED",
+      "allowBots": "mentions"
+    },
+    "telegram": {
+      "allowFrom": [
+        "5299503435"
+      ],
+      "botToken": "7996391054:AAEfOz0t-KqRXV1PVxKjCI7--mvFsb385Gk",
+      "dmPolicy": "allowlist",
+      "enabled": true,
+      "groupPolicy": "allowlist",
+      "streaming": "partial"
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "ownerDisplay": "raw",
+    "restart": true
+  },
+  "cron": {
+    "enabled": true
+  },
+  "gateway": {
+    "auth": {
+      "mode": "password",
+      "password": "Lalala12!",
+      "token": "REDACTED"
+    },
+    "bind": "loopback",
+    "controlUi": {
+      "enabled": false
+    },
+    "http": {
+      "endpoints": {
+        "responses": {
+          "enabled": true
+        }
+      }
+    },
+    "mode": "local",
+    "port": 18789,
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": {
+          "enabled": true
+        },
+        "command-logger": {
+          "enabled": true
+        },
+        "session-memory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions",
+    "tts": {
+      "auto": "inbound",
+      "edge": {
+        "enabled": true,
+        "lang": "pt-BR",
+        "outputFormat": "audio-24khz-48kbitrate-mono-mp3",
+        "voice": "pt-BR-AntonioNeural"
+      },
+      "provider": "edge"
+    }
+  },
+  "meta": {
+    "lastTouchedAt": "2026-03-19T00:40:57.616Z",
+    "lastTouchedVersion": "2026.3.14"
+  },
+  "models": {
+    "providers": {
+      "ollama": {
+        "api": "ollama",
+        "apiKey": "ollama-local",
+        "baseUrl": "http://127.0.0.1:11434",
+        "models": [
+          {
+            "cost": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "input": 0,
+              "output": 0
+            },
+            "id": "minimax-m2.7:cloud",
+            "input": [
+              "text"
+            ],
+            "name": "minimax-m2.7:cloud",
+            "reasoning": true
+          }
+        ]
+      }
+    }
+  },
+  "plugins": {
+    "allow": [
+      "telegram",
+      "discord",
+      "acpx"
+    ],
+    "enabled": true,
+    "entries": {
+      "acpx": {
+        "config": {
+          "nonInteractivePermissions": "fail",
+          "permissionMode": "approve-all"
+        },
+        "enabled": true
+      },
+      "discord": {
+        "enabled": true
+      },
+      "openclaw-web-search": {
+        "enabled": true
+      },
+      "telegram": {
+        "enabled": true
+      },
+      "clawmem": {
+        "enabled": true,
+        "config": {
+          "profile": "balanced",
+          "enableTools": true,
+          "tokenBudget": 800
+        }
+      }
+    },
+    "slots": {
+      "memory": "memory-core"
+    }
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    }
+  },
+  "tools": {
+    "agentToAgent": {
+      "allow": [
+        "main",
+        "titan",
+        "luna",
+        "dr-miguel",
+        "dra-carla",
+        "dr-felipe",
+        "dr-ricardo",
+        "alexandre",
+        "dra-fernanda",
+        "dra-helena",
+        "dr-bruno",
+        "dra-juliana",
+        "dev-agent",
+        "marketing-agent"
+      ],
+      "enabled": true
+    },
+    "profile": "coding",
+    "sessions": {
+      "visibility": "all"
+    },
+    "web": {
+      "search": {
+        "enabled": false
+      }
+    }
+  },
+  "update": {
+    "checkOnStart": true
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-16T17:34:47.093Z",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local",
+    "lastRunVersion": "2026.3.14"
+  }
+}
